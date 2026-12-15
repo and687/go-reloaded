@@ -33,7 +33,18 @@ func TestCorriger(t *testing.T) {
 		{"(hex) hello", "hello"},
 		// Ligne avec seulement un marqueur : résultat vide
 		{"(bin)", ""},
-	}
+		// (up) : le mot passe en majuscules
+		{"Ready, set, go (up) now", "Ready, set, GO now"},
+		// (low) : le mot passe en minuscules
+		{"I should stop SHOUTING (low)", "I should stop shouting"},
+		// (cap) : majuscule au début
+		{"Welcome to the Brooklyn bridge (cap)", "Welcome to the Brooklyn Bridge"},
+		// (cap) : les autres lettres passent en minuscules
+		{"bRIDGE (cap)", "Bridge"},
+		// Première lettre avec un accent
+		{"élan (cap)", "Élan"},
+		// Aucun mot avant le marqueur
+		{"(up) hello world", "hello world"},
 	}
 	// On essaie tous les cas, un par un
 	for _, test := range tests {
@@ -42,3 +53,4 @@ func TestCorriger(t *testing.T) {
 			t.Errorf("corriger(%q) = %q, attendu %q", test.input, result, test.output)
 		}
 	}
+}

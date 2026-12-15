@@ -16,7 +16,7 @@ func corriger(texte string) string {
 // corrigerLigne corrige une seule ligne 
 func corrigerLigne(ligne string) string {
 	mots := strings.Fields(ligne)
-	return strings.Join(mots, " ")
+	ligne = strings.Join(mots, " ")
 	// remplacer les mots mal orthographiés par leurs corrections
 	corrections := map[string]string{
 		"mal": "bien",
@@ -26,5 +26,5 @@ func corrigerLigne(ligne string) string {
 	for mot, correction := range corrections {
 		ligne = strings.ReplaceAll(ligne, mot, correction)
 	}
-	return ligne
+	return appliquerMarqueurs(strings.Fields(ligne), "")
 }
