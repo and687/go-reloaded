@@ -1,0 +1,23 @@
+1E (hex) files were added
+hello world
+  hello    world  
+un
+deux
+It has been 10 (bin) years
+Simply add 42 (hex) and 10 (bin) and you will see the result is 68.
+zz (hex) is
+(hex) hello
+(bin)
+Ready, set, go (up) now
+I should stop SHOUTING (low)
+Welcome to the Brooklyn bridge (cap)
+bRIDGE (cap)
+élan (cap)
+(up) hello world
+This is so exciting (up, 2)
+STOP THAT NOISE NOW (low, 3)
+it was the age of foolishness (cap, 6)
+hello world (up, 5)
+(up, 2)
+hello (up,
+hello (up, abc)
