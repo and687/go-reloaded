@@ -29,7 +29,7 @@ func main() {
 	}
 
 	// corrigerr le texte 
-	corrige := corrigerTexte(string(contenu))
+	corrige := corriger(string(contenu))
 
 	// écrire le texte corrigé dans le fichier de sortie
 	err = os.WriteFile(sortie, []byte(corrige), 0644)
@@ -45,7 +45,7 @@ func main() {
 func arretter(message string) {
 	fmt.Println("Le fichier est introuvable")
 	os.Exit(1)
-}
+} 
 
 // memeFichier dit si les deux chemins menent au même fichier
 func memeFichier(fichier1, fichier2 string) bool {
