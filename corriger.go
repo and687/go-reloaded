@@ -26,5 +26,5 @@ func corrigerLigne(ligne string) string {
 	for mot, correction := range corrections {
 		ligne = strings.ReplaceAll(ligne, mot, correction)
 	}
-	return appliquerMarqueurs(strings.Fields(ligne), "")
+	return strings.Join(appliquerMarqueurs(strings.Fields(ligne)), " ")
 }

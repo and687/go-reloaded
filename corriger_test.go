@@ -45,6 +45,19 @@ func TestCorriger(t *testing.T) {
 		{"élan (cap)", "Élan"},
 		// Aucun mot avant le marqueur
 		{"(up) hello world", "hello world"},
+				// (up, 2) : change les deux mots d'avant
+		{"This is so exciting (up, 2)", "This is SO EXCITING"},
+		// (low, 3) : change les trois mots d'avant
+		{"STOP THAT NOISE NOW (low, 3)", "STOP that noise now"},
+		// (cap, 6) : change les six mots d'avant
+		{"it was the age of foolishness (cap, 6)", "It Was The Age Of Foolishness"},
+		// Nombre plus grand que le nombre de mots : tous changent
+		{"hello world (up, 5)", "HELLO WORLD"},
+		// Ligne avec seulement un marqueur
+		{"(up, 2)", ""},
+		// Marqueurs incomplets ou faux : le texte reste
+		{"hello (up,", "hello (up,"},
+		{"hello (up, abc)", "hello (up, abc)"},
 	}
 	// On essaie tous les cas, un par un
 	for _, test := range tests {

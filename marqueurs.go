@@ -7,26 +7,36 @@ import (
 )
 
 
-// appliquerMarqueurs execute les marqueurs et les retire de la liste 
-func appliquerMarqueurs(marqueurs []string, texte string) string {
-	resultat := make([]string, 0)
-	for _, marqueur := range marqueurs {
-		switch marqueur {
+// appliquerMarqueurs exécute les marqueurs et les retire de la liste.
+func appliquerMarqueurs(mots []string) []string {
+	resultat := []string{}
+	for i := 0; i < len(mots); i++ {
+		// Marqueur en deux morceaux, comme (up, 2)
+		if i+1 < len(mots) {
+			changer, nombre := lireMarqueurNombre(mots[i], mots[i+1])
+			if changer != nil {
+				changerDerniers(resultat, nombre, changer)
+				i++ // on saute le deuxième morceau
+				continue
+			}
+		}
+		// Marqueur simple ou mot normal
+		switch mots[i] {
 		case "(hex)":
 			convertirDernier(resultat, 16)
 		case "(bin)":
 			convertirDernier(resultat, 2)
 		case "(up)":
-			changerDernier(resultat, strings.ToUpper)
+			changerDerniers(resultat, 1, strings.ToUpper)
 		case "(low)":
-			changerDernier(resultat, strings.ToLower)
+			changerDerniers(resultat, 1, strings.ToLower)
 		case "(cap)":
-			changerDernier(resultat, capitaliser)
+			changerDerniers(resultat, 1, capitaliser)
 		default:
-			resultat = append(resultat, marqueur)
+			resultat = append(resultat, mots[i])
 		}
 	}
-	return strings.Join(resultat, " ")
+	return resultat
 }
 
 // convertirDernier convertit le dernier mot de la liste en décimal selon la base donnée
@@ -54,12 +64,38 @@ func capitaliser(texte string) string {
 	return string(lettres)
 }
 
-// changerDernier applique une fonction au dernier mot de la liste
-func changerDernier(mots []string, f func(string) string) {
-	if len(mots) == 0 {
-		return
+// changerDerniers applique une fonction aux derniers mots de la liste.
+func changerDerniers(mots []string, nombre int, changer func(string) string) {
+	debut := len(mots) - nombre
+	if debut < 0 {
+		debut = 0
 	}
-	dernier := mots[len(mots)-1]
-	mots[len(mots)-1] = f(dernier)
+	for i := debut; i < len(mots); i++ {
+		mots[i] = changer(mots[i])
+	}
 }
-	                   
+
+// lireMarqueurNombre reconnaît un marqueur en deux morceaux, comme "(up," et "2)".
+// Elle rend nil si ce n'est pas un marqueur.
+func lireMarqueurNombre(debut, fin string) (func(string) string, int) {
+	if !strings.HasPrefix(debut, "(") || !strings.HasSuffix(debut, ",") || !strings.HasSuffix(fin, ")") {
+		return nil, 0
+	}
+	// Extraire le nombre du marqueur
+	nombreStr := strings.TrimSuffix(fin, ")")
+	nombre, err := strconv.Atoi(nombreStr)
+	if err != nil || nombre < 1 {
+		return nil, 0
+	}
+	// Déterminer la fonction à appliquer selon le marqueur
+	switch strings.TrimSuffix(strings.TrimPrefix(debut, "("), ",") {
+	case "up":
+		return strings.ToUpper, nombre
+	case "low":
+		return strings.ToLower, nombre
+	case "cap":
+		return capitaliser, nombre
+	default:
+		return nil, 0
+	}
+}
