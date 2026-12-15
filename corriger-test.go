@@ -21,6 +21,18 @@ func TestCorriger(t *testing.T) {
 		{"un\r\ndeux", "un\ndeux"},
 		// Lignes vides gardées
 		{"un\n\ndeux\n", "un\n\ndeux\n"},
+		// (hex) : 1E en hexadécimal vaut 30
+				{"1E (hex) files were added", "30 files were added"},
+				// (bin) : 10 en binaire vaut 2
+		{"It has been 10 (bin) years", "It has been 2 years"},
+		// Les deux marqueurs dans la même ligne
+		{"Simply add 42 (hex) and 10 (bin) and you will see the result is 68.", "Simply add 66 and 2 and you will see the result is 68."},
+		// zz n'est pas un nombre : le mot reste, le marqueur est effacé
+		{"zz (hex) is", "zz is"},
+		// Aucun mot avant le marqueur : il est juste effacé
+		{"(hex) hello", "hello"},
+		// Ligne avec seulement un marqueur : résultat vide
+		{"(bin)", ""},
 	}
 	}
 	// On essaie tous les cas, un par un
