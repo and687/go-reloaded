@@ -1,4 +1,4 @@
-package main 
+package main
 
 import "strings"
 
@@ -13,18 +13,19 @@ func corriger(texte string) string {
 	return strings.Join(lignes, "\n")
 }
 
-// corrigerLigne corrige une seule ligne 
+// corrigerLigne corrige une seule ligne
 func corrigerLigne(ligne string) string {
 	mots := strings.Fields(ligne)
 	ligne = strings.Join(mots, " ")
 	// remplacer les mots mal orthographiés par leurs corrections
 	corrections := map[string]string{
-		"mal": "bien",
-		"mauvais": "bon",
+		"mal":       "bien",
+		"mauvais":   "bon",
 		"incorrect": "correct",
 	}
 	for mot, correction := range corrections {
 		ligne = strings.ReplaceAll(ligne, mot, correction)
 	}
-	return strings.Join(appliquerMarqueurs(strings.Fields(ligne)), " ")
+	ligne = strings.Join(appliquerMarqueurs(strings.Fields(ligne)), " ")
+	return corrigerPonctuation(ligne)
 }
