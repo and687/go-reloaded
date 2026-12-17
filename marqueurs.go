@@ -1,11 +1,10 @@
-package main 
+package main
 
 import (
 	"strconv"
 	"strings"
 	"unicode"
 )
-
 
 // appliquerMarqueurs exécute les marqueurs et les retire de la liste.
 func appliquerMarqueurs(mots []string) []string {
@@ -23,9 +22,9 @@ func appliquerMarqueurs(mots []string) []string {
 		// Marqueur simple ou mot normal
 		switch mots[i] {
 		case "(hex)":
-			convertirDernier(resultat, 16)
+			changerDerniers(resultat, 1, hexEnDecimal)
 		case "(bin)":
-			convertirDernier(resultat, 2)
+			changerDerniers(resultat, 1, binEnDecimal)
 		case "(up)":
 			changerDerniers(resultat, 1, strings.ToUpper)
 		case "(low)":
@@ -39,19 +38,23 @@ func appliquerMarqueurs(mots []string) []string {
 	return resultat
 }
 
-// convertirDernier convertit le dernier mot de la liste en décimal selon la base donnée
-func convertirDernier(mots []string, base int) {
-	if len(mots) == 0 {
-		return
-	}
-	dernier := mots[len(mots)-1]
-	// Convertir le dernier mot en décimal selon la base donnée
-	valeur, err := strconv.ParseInt(dernier, base, 64)
+// hexEnDecimal convertit un nombre hexadécimal en décimal.
+func hexEnDecimal(mot string) string {
+	return convertir(mot, 16)
+}
+
+// binEnDecimal convertit un nombre binaire en décimal.
+func binEnDecimal(mot string) string {
+	return convertir(mot, 2)
+}
+
+// convertir rend le nombre en décimal, ou le mot tel quel si ce n'est pas un nombre.
+func convertir(mot string, base int) string {
+	nombre, err := strconv.ParseInt(mot, base, 64)
 	if err != nil {
-		return // Si la conversion échoue, on ne fait rien
+		return mot
 	}
-	// Remplacer le dernier mot par sa valeur décimale
-	mots[len(mots)-1] = strconv.FormatInt(valeur, 10)
+	return strconv.FormatInt(nombre, 10)
 }
 
 // capitaliser met la premiere lettre en majuscule et le reste en minuscules
@@ -64,15 +67,28 @@ func capitaliser(texte string) string {
 	return string(lettres)
 }
 
-// changerDerniers applique une fonction aux derniers mots de la liste.
+// changerDerniers applique une fonction aux derniers mots, sans compter les signes seuls.
 func changerDerniers(mots []string, nombre int, changer func(string) string) {
-	debut := len(mots) - nombre
-	if debut < 0 {
-		debut = 0
-	}
-	for i := debut; i < len(mots); i++ {
+	for i := len(mots) - 1; i >= 0 && nombre > 0; i-- {
+		if seulementSignes(mots[i]) {
+			continue
+		}
 		mots[i] = changer(mots[i])
+		nombre--
 	}
+}
+
+// seulementSignes indique si un mot ne contient que des signes de ponctuation.
+func seulementSignes(mot string) bool {
+	if mot == "" {
+		return false
+	}
+	for _, c := range mot {
+		if !lettreSigne(c) {
+			return false
+		}
+	}
+	return true
 }
 
 // lireMarqueurNombre reconnaît un marqueur en deux morceaux, comme "(up," et "2)".

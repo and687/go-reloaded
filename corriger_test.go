@@ -1,4 +1,4 @@
-package main 
+package main
 
 import "testing"
 
@@ -6,10 +6,10 @@ import "testing"
 func TestCorriger(t *testing.T) {
 	// Chaque cas contient un texte de départ et le résultat attendu
 	tests := []struct {
-		input    string
-		output   string
+		input  string
+		output string
 	}{
-			// Texte vide
+		// Texte vide
 		{"", ""},
 		// Texte déjà correct
 		{"hello world", "hello world"},
@@ -22,9 +22,11 @@ func TestCorriger(t *testing.T) {
 		// Lignes vides gardées
 		{"un\n\ndeux\n", "un\n\ndeux\n"},
 		// (hex) : 1E en hexadécimal vaut 30
-				{"1E (hex) files were added", "30 files were added"},
-				// (bin) : 10 en binaire vaut 2
+		{"1E (hex) files were added", "30 files were added"},
+		{"1E ! (hex)", "30!"},
+		// (bin) : 10 en binaire vaut 2
 		{"It has been 10 (bin) years", "It has been 2 years"},
+		{"10 ! (bin)", "2!"},
 		// Les deux marqueurs dans la même ligne
 		{"Simply add 42 (hex) and 10 (bin) and you will see the result is 68.", "Simply add 66 and 2 and you will see the result is 68."},
 		// zz n'est pas un nombre : le mot reste, le marqueur est effacé
@@ -45,8 +47,10 @@ func TestCorriger(t *testing.T) {
 		{"élan (cap)", "Élan"},
 		// Aucun mot avant le marqueur
 		{"(up) hello world", "hello world"},
-				// (up, 2) : change les deux mots d'avant
+		// (up, 2) : change les deux mots d'avant
 		{"This is so exciting (up, 2)", "This is SO EXCITING"},
+		// Les signes seuls ne comptent pas dans le nombre de mots à modifier
+		{"hello ! world (up, 2)", "HELLO! WORLD"},
 		// (low, 3) : change les trois mots d'avant
 		{"STOP THAT NOISE NOW (low, 3)", "STOP that noise now"},
 		// (cap, 6) : change les six mots d'avant
@@ -58,6 +62,20 @@ func TestCorriger(t *testing.T) {
 		// Marqueurs incomplets ou faux : le texte reste
 		{"hello (up,", "hello (up,"},
 		{"hello (up, abc)", "hello (up, abc)"},
+			// Ponctuation : exemples du sujet
+		{"Ready, set, go (up) !", "Ready, set, GO!"},
+		{"I was sitting over there ,and then BAMM !!", "I was sitting over there, and then BAMM!!"},
+		{"I was thinking ... You were right", "I was thinking... You were right"},
+		{"Punctuation tests are ... kinda boring ,what do you think ?", "Punctuation tests are... kinda boring, what do you think?"},
+		// Signe collé à un marqueur
+		{"go (up), set", "GO, set"},
+		// Un signe seul ne compte pas comme un mot
+		{"bonjour ! (up)", "BONJOUR!"},
+		{"un , deux (up, 2)", "UN, DEUX"},
+		// Groupe de signes différents
+		{"Quoi !? Vraiment", "Quoi!? Vraiment"},
+		// Ligne avec seulement un signe
+		{"!", "!"},
 	}
 	// On essaie tous les cas, un par un
 	for _, test := range tests {
