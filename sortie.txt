@@ -21,3 +21,9 @@ HELLO WORLD
 
 hello (up,
 hello (up, abc)
+Test de la virgule, collée
+Test du point. collé
+Test du point-virgule; collé
+Test des deux-points: collés
+Test du point d'exclamation! collé
+Test du point d'interrogation? collé

@@ -8,7 +8,7 @@ import (
 func main() {
 	// vérifier qu'on a bien deux noms de fichiers 
 	if len(os.Args) != 3 {
-		fmt.Println("Usage: go run main.go <input_file> <output_file>")
+		fmt.Println("Usage: go run . <input_file> <output_file>")
 		return
 	}
 	entree := os.Args[1]

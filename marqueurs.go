@@ -20,7 +20,8 @@ func appliquerMarqueurs(mots []string) []string {
 			}
 		}
 		// Marqueur simple ou mot normal
-		switch mots[i] {
+		marqueur, ponctuation := separerPonctuationMarqueur(mots[i])
+		switch marqueur {
 		case "(hex)":
 			changerDerniers(resultat, 1, hexEnDecimal)
 		case "(bin)":
@@ -34,8 +35,22 @@ func appliquerMarqueurs(mots []string) []string {
 		default:
 			resultat = append(resultat, mots[i])
 		}
+		if ponctuation != "" {
+			resultat = append(resultat, ponctuation)
+		}
 	}
 	return resultat
+}
+
+// separerPonctuationMarqueur extrait la ponctuation collée à un marqueur simple.
+func separerPonctuationMarqueur(mot string) (string, string) {
+	marqueur := strings.TrimRight(mot, signes)
+	switch marqueur {
+	case "(hex)", "(bin)", "(up)", "(low)", "(cap)":
+		return marqueur, mot[len(marqueur):]
+	default:
+		return mot, ""
+	}
 }
 
 // hexEnDecimal convertit un nombre hexadécimal en décimal.
