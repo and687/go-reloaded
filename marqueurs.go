@@ -1,10 +1,13 @@
 package main
 
 import (
+	"regexp"
 	"strconv"
 	"strings"
 	"unicode"
 )
+
+var expressionMarqueur = regexp.MustCompile(`\((up|low|cap|hex|bin)(?:,\s*(\d+))?\)([.,;:!?]*)`)
 
 // appliquerMarqueurs exécute les marqueurs et les retire de la liste.
 func appliquerMarqueurs(mots []string) []string {
@@ -40,6 +43,19 @@ func appliquerMarqueurs(mots []string) []string {
 		}
 	}
 	return resultat
+}
+
+// separerMarqueurs isole les marqueurs même lorsqu'ils sont collés à d'autres caractères.
+func separerMarqueurs(ligne string) string {
+	return expressionMarqueur.ReplaceAllStringFunc(ligne, func(marqueur string) string {
+		parties := expressionMarqueur.FindStringSubmatch(marqueur)
+		texteMarqueur := "(" + parties[1]
+		if parties[2] != "" {
+			texteMarqueur += ", " + parties[2]
+		}
+		texteMarqueur += ")"
+		return " " + texteMarqueur + " " + parties[3] + " "
+	})
 }
 
 // separerPonctuationMarqueur extrait la ponctuation collée à un marqueur simple.
@@ -86,7 +102,7 @@ func capitaliser(texte string) string {
 func changerDerniers(mots []string, nombre int, changer func(string) string) {
 	// On part du dernier mot et on recule
 	for i := len(mots) - 1; i >= 0 && nombre > 0; i-- {
-			// Un signe seul, comme "!", n'est pas un mot : on le saute
+		// Un signe seul, comme "!", n'est pas un mot : on le saute
 		if seulementSignes(mots[i]) {
 			continue
 		}

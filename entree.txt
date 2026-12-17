@@ -27,3 +27,11 @@ Test du point-virgule ;collé
 Test des deux-points :collés
 Test du point d'exclamation !collé
 Test du point d'interrogation ?collé
+mal, mauvais, incorrect.
+A amazing rock!
+a house
+a book
+She said " hello world "
+' un ' et ' deux '
+It's ' parfait '
+it (cap) was ' a amazing ' day ,right ? ff (hex) files

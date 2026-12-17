@@ -62,13 +62,14 @@ func TestCorriger(t *testing.T) {
 		// Marqueurs incomplets ou faux : le texte reste
 		{"hello (up,", "hello (up,"},
 		{"hello (up, abc)", "hello (up, abc)"},
-			// Ponctuation : exemples du sujet
+		// Ponctuation : exemples du sujet
 		{"Ready, set, go (up) !", "Ready, set, GO!"},
 		{"I was sitting over there ,and then BAMM !!", "I was sitting over there, and then BAMM!!"},
 		{"I was thinking ... You were right", "I was thinking... You were right"},
 		{"Punctuation tests are ... kinda boring ,what do you think ?", "Punctuation tests are... kinda boring, what do you think?"},
 		// Signe collé à un marqueur
 		{"go (up), set", "GO, set"},
+		{"go(up), set", "GO, set"},
 		// Un signe seul ne compte pas comme un mot
 		{"bonjour ! (up)", "BONJOUR!"},
 		{"un , deux (up, 2)", "UN, DEUX"},
@@ -76,7 +77,7 @@ func TestCorriger(t *testing.T) {
 		{"Quoi !? Vraiment", "Quoi!? Vraiment"},
 		// Ligne avec seulement un signe
 		{"!", "!"},
-				// a devient an : exemples du sujet
+		// a devient an : exemples du sujet
 		{"There it was. A amazing rock!", "There it was. An amazing rock!"},
 		{"a house", "an house"},
 		// Pas de voyelle après : rien ne change
@@ -87,6 +88,20 @@ func TestCorriger(t *testing.T) {
 		{"this is a", "this is a"},
 		// Mot qui finit par a : ce n'est pas le mot a seul
 		{"banana is good", "banana is good"},
+		// Les guillemets sont collés au texte qu'ils entourent
+		{"She said \" hello world \"", "She said \"hello world\""},
+				// Guillemets : exemple du sujet
+		{"As Elton John said: ' I am the most well-known homosexual in the world '", "As Elton John said: 'I am the most well-known homosexual in the world'"},
+		// Toutes les règles ensemble : exemple du sujet
+		{"it (cap) was ' a amazing ' day ,right ? ff (hex) files", "It was 'an amazing' day, right? 255 files"},
+		// L'apostrophe dans un mot ne bouge pas
+		{"It's ' parfait '", "It's 'parfait'"},
+		// Deux paires dans la même ligne
+		{"' un ' et ' deux '", "'un' et 'deux'"},
+		// Guillemet sans partenaire : rien ne change
+		{"un ' deux", "un ' deux"},
+		// Guillemets et ponctuation
+		{"' bonjour ! '", "'bonjour!'"},
 	}
 	// On essaie tous les cas, un par un
 	for _, test := range tests {
