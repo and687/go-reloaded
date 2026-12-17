@@ -76,6 +76,17 @@ func TestCorriger(t *testing.T) {
 		{"Quoi !? Vraiment", "Quoi!? Vraiment"},
 		// Ligne avec seulement un signe
 		{"!", "!"},
+				// a devient an : exemples du sujet
+		{"There it was. A amazing rock!", "There it was. An amazing rock!"},
+		{"a house", "an house"},
+		// Pas de voyelle après : rien ne change
+		{"a book", "a book"},
+		// Mot suivant en majuscules
+		{"a APPLE", "an APPLE"},
+		// a en dernier mot : pas de mot suivant
+		{"this is a", "this is a"},
+		// Mot qui finit par a : ce n'est pas le mot a seul
+		{"banana is good", "banana is good"},
 	}
 	// On essaie tous les cas, un par un
 	for _, test := range tests {

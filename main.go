@@ -7,6 +7,7 @@ import (
 
 func main() {
 	// vérifier qu'on a bien deux noms de fichiers 
+	// os.Args contient les mots tapé dans le terminal
 	if len(os.Args) != 3 {
 		fmt.Println("Usage: go run . <input_file> <output_file>")
 		return

@@ -27,5 +27,6 @@ func corrigerLigne(ligne string) string {
 		ligne = strings.ReplaceAll(ligne, mot, correction)
 	}
 	ligne = strings.Join(appliquerMarqueurs(strings.Fields(ligne)), " ")
+	ligne = corrigerArticles(ligne)
 	return corrigerPonctuation(ligne)
 }

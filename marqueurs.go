@@ -84,11 +84,14 @@ func capitaliser(texte string) string {
 
 // changerDerniers applique une fonction aux derniers mots, sans compter les signes seuls.
 func changerDerniers(mots []string, nombre int, changer func(string) string) {
+	// On part du dernier mot et on recule
 	for i := len(mots) - 1; i >= 0 && nombre > 0; i-- {
+			// Un signe seul, comme "!", n'est pas un mot : on le saute
 		if seulementSignes(mots[i]) {
 			continue
 		}
 		mots[i] = changer(mots[i])
+		// Un mot de moins à changer
 		nombre--
 	}
 }
